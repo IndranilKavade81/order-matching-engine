@@ -1,16 +1,3 @@
-/**
- * A single buy or sell order.
- *
- * price and quantity are `long`, not `double` - money should never use
- * floating point (0.1 + 0.2 != 0.3 exactly in binary floating point).
- * Real systems store price as an integer number of the smallest currency
- * unit (paise instead of rupees).
- *
- * `sequence` is a simple incrementing counter, NOT wall-clock time.
- * Two orders placed microseconds apart could get the same timestamp -
- * a counter gives a clean, gap-free arrival order, which is exactly what
- * "time priority" needs.
- */
 public class Order {
 
     private static long sequenceCounter = 0;

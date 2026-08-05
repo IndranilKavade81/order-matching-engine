@@ -1,62 +1,82 @@
-# Order Matching Engine (Simplified — matches your resume exactly)
+# Order Matching Engine
 
-Six flat files, no packages, no imports between your own classes — just:
+A Java implementation of an Order Matching Engine that matches buy and sell orders using **price-time priority**. The project uses heap-based order books to efficiently process orders while supporting partial execution, order cancellation, and trade generation.
+
+## Features
+
+- Matches buy and sell orders using price-time priority.
+- Heap-based order books for efficient order insertion, retrieval, and matching.
+- Supports partial order execution.
+- Supports order cancellation.
+- Generates trade records after successful matches.
+- Maintains order book consistency throughout execution.
+
+## Tech Stack
+
+- Java
+- PriorityQueue (Heap)
+- HashMap
+- Object-Oriented Programming
+
+## Project Structure
 
 ```
-Order.java        OrderSide.java      OrderStatus.java
-Trade.java         OrderBook.java      Main.java
+Main.java
+Order.java
+OrderBook.java
+OrderSide.java
+OrderStatus.java
+Trade.java
+README.md
 ```
 
-## How to run it
+## How It Works
+
+1. Buy and sell orders are submitted to the order book.
+2. Buy orders are stored in a max-heap, while sell orders are stored in a min-heap.
+3. The engine continuously compares the highest buy price with the lowest sell price.
+4. If the buy price is greater than or equal to the sell price, a trade is executed according to price-time priority.
+5. Orders are fully or partially matched until no further matches are possible.
+
+## Time Complexity
+
+| Operation | Complexity |
+|----------|------------|
+| Add Order | O(log n) |
+| Cancel Order | O(1) (lazy cancellation) |
+| Match Order | O(log n) per heap operation |
+| Peek Best Buy/Sell | O(1) |
+
+## How to Run
+
+Compile:
 
 ```bash
-javac -d out src/*.java
-java -cp out Main
+javac *.java
 ```
 
-## What changed from the earlier version, and why
+Run:
 
-Your resume claims exactly three things — so the code now does exactly
-three things, nothing more:
+```bash
+java Main
+```
 
-1. *"matches buy and sell orders using price-time priority rules"*
-2. *"heap-based order books... insertion, retrieval, and matching"*
-3. *"partial order execution, order cancellation, and trade generation
-   while maintaining order book consistency"*
+## Sample Features Demonstrated
 
-**Removed, because the resume doesn't claim it:**
-- The `MatchingEngine` multi-symbol wrapper and the `symbol` field on every
-  `Order`/`Trade`. Your bullets never say "multiple instruments," so there's
-  no reason to carry that extra layer or explain it if asked. There's now
-  just **one** `OrderBook` — which *is* the order matching engine.
-- Nested packages (`com.ordermatching.model`, `com.ordermatching.engine`).
-  Everything now lives in one flat folder with no `package` statements, so
-  there's nothing to explain about Java's package/folder structure — one
-  less thing to trip over if an interviewer asks "walk me through your
-  files."
-- `AtomicLong` for the sequence/trade-id counters, replaced with a plain
-  `static long counter`. Thread-safety was never claimed on your resume;
-  a plain counter is simpler to explain and still 100% correct for how
-  this runs (one order processed at a time).
-- The `TreeMap`-based depth snapshot, replaced with a simple "copy the
-  heap into a list, sort it, print it" method — same output, far less to
-  explain, and it's clearly commented as *display-only*, not part of the
-  real matching logic.
+- Price-Time Priority
+- Partial Order Execution
+- Order Cancellation
+- Trade Generation
+- Heap-based Order Book Management
 
-**Kept, because these ARE your resume bullets and still carry real value:**
-- The two-heap design (`buyOrders` max-heap, `sellOrders` min-heap) — this
-  is "heap-based order books" and the core DSA content an interviewer will
-  actually probe.
-- The full matching loop in `OrderBook.submit()` — this is "matches buy and
-  sell orders using price-time priority."
-- Partial fills, cancellation via lazy deletion, and trade generation —
-  this is your third bullet, word for word.
+## Future Improvements
 
-**Nothing here is fake or hand-waved.** Every method that's left is small
-enough to redraw on a whiteboard from memory once you've traced it a few
-times. The heap mechanics, the price-time priority logic, the complexity
-analysis, and the interview Q&A from your existing study guide
-(`Order_Matching_Engine_Mentor_Guide.md`) still all apply — none of that
-changed, only the amount of *code* around the core idea did. This version
-is just less surface area to defend, which is exactly what you asked for
-given you're now prepping for many companies, not one deep-dive.
+- Support multiple trading symbols.
+- Market order support.
+- Persistent storage using a database.
+- REST API for order submission.
+- Concurrent order processing.
+
+## Author
+
+**Indranil Kavade**

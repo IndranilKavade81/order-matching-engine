@@ -1,8 +1,3 @@
-/**
- * A completed match between one buy order and one sell order.
- * Immutable once created - a trade, once it happens, is a historical fact
- * that should never change.
- */
 public class Trade {
 
     private static long tradeIdCounter = 0;
@@ -10,7 +5,7 @@ public class Trade {
     private final long tradeId;
     private final String buyOrderId;
     private final String sellOrderId;
-    private final long price;      // execution price - always the RESTING order's price
+    private final long price;      
     private final long quantity;
 
     public Trade(String buyOrderId, String sellOrderId, long price, long quantity) {

@@ -1,13 +1,5 @@
 import java.util.List;
 
-/**
- * Demonstrates every claim in the resume bullets:
- *  - matches buy/sell orders using price-time priority       -> scenarios 1 & 3
- *  - heap-based order books (insertion, retrieval, matching)  -> all scenarios
- *  - partial order execution                                  -> scenario 2
- *  - order cancellation                                        -> scenario 4
- *  - trade generation, order book consistency                  -> all scenarios
- */
 public class Main {
 
     private static int checksRun = 0;
